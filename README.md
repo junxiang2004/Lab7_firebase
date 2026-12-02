@@ -50,6 +50,8 @@
 
 ## 5. 运行
 
+在 Windows 中，可以双击项目根目录的 `Start-ServiceHub.cmd`。它会自动进入正确文件夹并加载 Firebase 配置。重新启动前先停止当前运行的应用。
+
 在包含 `pubspec.yaml` 的 `Lab7_firebase` 仓库根目录打开终端：
 
 ```powershell

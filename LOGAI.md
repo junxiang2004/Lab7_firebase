@@ -20,3 +20,9 @@ To be completed by the student: review the code, record any personal changes and
 - Changes: removed promotional copy, decorative avatars and large form cards; used a plain teal AppBar, ordinary outlined fields and rectangular buttons; made Edit and Delete visible on service cards.
 - Logic check: Firebase initialization, authentication, form validation, CRUD and logout methods are unchanged.
 - Verification: existing mock-based tests and Web compilation are rerun after the UI changes. Live Firebase registration and CRUD still require user testing; GitHub/PDF submission is not yet complete.
+
+## 2026-12-03 — Startup configuration helper
+
+- Issue: starting Flutter without --dart-define-from-file showed the setup screen even though the local Firebase configuration was complete.
+- Change: added Start-ServiceHub.cmd to launch Chrome with the local configuration and stable port 7357; no Firebase values are embedded in the launcher.
+- Scope: application code and cloud data are unchanged.
