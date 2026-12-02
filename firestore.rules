@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/services/{serviceId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function validService() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['title', 'description', 'icon'])
+          && data.keys().hasOnly(['title', 'description', 'icon'])
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 80
+          && data.description is string && data.description.size() > 0
+          && data.description.size() <= 300
+          && data.icon in ['cleaning', 'repair', 'delivery', 'support'];
+      }
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && validService();
+    }
+  }
+}
